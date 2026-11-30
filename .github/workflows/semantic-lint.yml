@@ -41,7 +41,7 @@ jobs:
           --version "=${MERMAN_CLI_VERSION}" --locked
       - run: bun install --frozen-lockfile
       - name: Install mdtablefix
-        uses: leynos/shared-actions/.github/actions/install-mdtablefix@a108423efa7fb83565089449f2647d34286a48a4
+        uses: leynos/shared-actions/.github/actions/install-mdtablefix@46fdc6895e463f3b4eb6f015cdb983ba4b4e705f
         with:
           version: "0.6.1"
       - run: make check-fmt
