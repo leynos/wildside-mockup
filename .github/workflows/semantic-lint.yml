@@ -24,21 +24,11 @@ jobs:
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
         with:
           python-version: '3.14'
-      - name: Set up Rust for Merman
-        run: rustup toolchain install 1.95.0 --profile minimal
-      - name: Cache Merman CLI
-        id: cache-merman-cli
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+      - name: Install Nixie and Merman
+        uses: leynos/shared-actions/.github/actions/install-nixie@46fdc6895e463f3b4eb6f015cdb983ba4b4e705f
         with:
-          path: ~/.cargo/bin/merman-cli
-          key: >-
-            merman-cli-${{ runner.os }}-${{ runner.arch }}-${{
-            env.MERMAN_CLI_VERSION }}
-      - name: Install Merman CLI
-        if: steps.cache-merman-cli.outputs.cache-hit != 'true'
-        run: >-
-          cargo +1.95.0 install merman-cli
-          --version "=${MERMAN_CLI_VERSION}" --locked
+          nixie-version: '1.1.0'
+          merman-version: ${{ env.MERMAN_CLI_VERSION }}
       - run: bun install --frozen-lockfile
       - name: Install mdtablefix
         uses: leynos/shared-actions/.github/actions/install-mdtablefix@46fdc6895e463f3b4eb6f015cdb983ba4b4e705f
