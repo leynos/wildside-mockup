@@ -25,13 +25,13 @@ jobs:
         with:
           python-version: '3.14'
       - name: Install Nixie and Merman
-        uses: leynos/shared-actions/.github/actions/install-nixie@20f4777cfc7619634408ce15b3761ec1f244d7ef
+        uses: leynos/shared-actions/.github/actions/install-nixie@66f936f1cafbddc24cb19587aebdc7f4c8dbd555
         with:
           nixie-version: '1.1.0'
           merman-version: ${{ env.MERMAN_CLI_VERSION }}
       - run: bun install --frozen-lockfile
       - name: Install mdtablefix
-        uses: leynos/shared-actions/.github/actions/install-mdtablefix@20f4777cfc7619634408ce15b3761ec1f244d7ef
+        uses: leynos/shared-actions/.github/actions/install-mdtablefix@66f936f1cafbddc24cb19587aebdc7f4c8dbd555
         with:
           version: "0.6.1"
       - run: make check-fmt
